@@ -269,24 +269,38 @@ function Projects({ lang }: { lang: Lang }) {
               />
             </span>
           </div>
-          {(featured.highlight || featured.areas) && (
-            <div className="flex flex-col justify-end border-l border-inverse-border pl-8 lg:col-span-4 lg:col-start-9">
-              {featured.highlight && (
-                <>
-                  <span className="text-6xl font-semibold leading-none tracking-[-0.04em] text-accent-soft sm:text-7xl lg:text-8xl">
-                    {featured.highlight.value}
-                  </span>
-                  <span className="mt-4 max-w-[18ch] text-base text-inverse-muted">
-                    {featured.highlight.label}
-                  </span>
-                </>
-              )}
-              {featured.areas && (
-                <p className="mt-8 font-mono text-xs uppercase tracking-[0.14em] text-inverse-muted">
-                  {featured.areas.join("  ·  ")}
-                </p>
-              )}
-            </div>
+          {featured.screenshots?.[0] ? (
+            <figure className="self-center lg:col-span-5">
+              <img
+                src={featured.screenshots[0].url}
+                alt={featured.screenshots[0].alt}
+                loading="lazy"
+                className="h-auto w-full object-contain"
+              />
+              <figcaption className="mt-3 text-xs leading-relaxed text-inverse-muted">
+                {featured.screenshots[0].caption}
+              </figcaption>
+            </figure>
+          ) : (
+            (featured.highlight || featured.areas) && (
+              <div className="flex flex-col justify-end border-l border-inverse-border pl-8 lg:col-span-4 lg:col-start-9">
+                {featured.highlight && (
+                  <>
+                    <span className="text-6xl font-semibold leading-none tracking-[-0.04em] text-accent-soft sm:text-7xl lg:text-8xl">
+                      {featured.highlight.value}
+                    </span>
+                    <span className="mt-4 max-w-[18ch] text-base text-inverse-muted">
+                      {featured.highlight.label}
+                    </span>
+                  </>
+                )}
+                {featured.areas && (
+                  <p className="mt-8 font-mono text-xs uppercase tracking-[0.14em] text-inverse-muted">
+                    {featured.areas.join("  ·  ")}
+                  </p>
+                )}
+              </div>
+            )
           )}
         </ProjectLink>
 

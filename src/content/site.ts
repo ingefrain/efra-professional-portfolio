@@ -1,4 +1,7 @@
 import cvAsset from "@/assets/efrain-gonzalez-cv.pdf.asset.json";
+import enterpriseIllustration from "@/assets/enterprise-concept.webp.asset.json";
+import catalogIllustration from "@/assets/catalog-concept.webp.asset.json";
+import schedulingIllustration from "@/assets/scheduling-concept.webp.asset.json";
 
 export type Lang = "es" | "en";
 
@@ -1553,6 +1556,37 @@ const en: Content = {
     projectUnavailable: "Project unavailable — EFRA",
   },
 };
+
+const conceptualImages: Record<ProjectSlug, string> = {
+  "grupo-talento": enterpriseIllustration.url,
+  "usb-stock": catalogIllustration.url,
+  acerca: catalogIllustration.url,
+  fluxsalud: schedulingIllustration.url,
+  "glop-contadores": enterpriseIllustration.url,
+  colicontjal: enterpriseIllustration.url,
+};
+
+for (const [lang, content] of [
+  ["es", es],
+  ["en", en],
+] as const) {
+  content.ui.screenshotLabel = lang === "es" ? "Vista conceptual" : "Conceptual preview";
+  for (const project of content.projects.items) {
+    project.screenshots = [
+      {
+        url: conceptualImages[project.slug],
+        alt:
+          lang === "es"
+            ? `Ilustración conceptual de un panel para ${project.name}; no es una captura del software real.`
+            : `Conceptual dashboard illustration for ${project.name}; not an actual software screenshot.`,
+        caption:
+          lang === "es"
+            ? "Ilustración conceptual temporal; no representa la interfaz real del proyecto."
+            : "Temporary conceptual illustration; not the project's actual interface.",
+      },
+    ];
+  }
+}
 
 export const CONTENT: Record<Lang, Content> = { es, en };
 
